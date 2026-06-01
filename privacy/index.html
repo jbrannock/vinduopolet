@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personvernerklæring – Vinduopolet</title>
+  <style>
+    :root {
+      --bg: #101118;
+      --surface: #1c1e26;
+      --accent: #c8a97e;
+      --text: #f0ebe3;
+      --muted: #8a8599;
+      --divider: #2e3040;
+      --radius: 12px;
+      --max-w: 680px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      padding: 48px 24px 80px;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .app-badge {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .app-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+
+    .app-name {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .app-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .updated {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 36px;
+    }
+
+    .lead {
+      font-size: 17px;
+      color: var(--text);
+      margin-bottom: 36px;
+      padding: 20px 24px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border-left: 3px solid var(--accent);
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 36px 0 12px;
+      letter-spacing: -0.2px;
+    }
+
+    p {
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    ul {
+      margin: 8px 0 14px 20px;
+      color: var(--text);
+    }
+
+    ul li {
+      margin-bottom: 6px;
+    }
+
+    .chip {
+      display: inline-block;
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 13px;
+      color: var(--muted);
+      margin: 2px 4px 2px 0;
+    }
+
+    .section-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 4px;
+      border: 1px solid var(--divider);
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--divider);
+      margin: 40px 0;
+    }
+
+    .lang-toggle {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 36px;
+    }
+
+    .lang-btn {
+      padding: 6px 16px;
+      border-radius: 20px;
+      border: 1px solid var(--divider);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 13px;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .lang-section { display: none; }
+    .lang-section.visible { display: block; }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .contact-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      border: 1px solid var(--divider);
+      margin-top: 8px;
+    }
+
+    footer {
+      margin-top: 60px;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="app-badge">
+      <div class="app-icon">🍷</div>
+      <div>
+        <div class="app-name">Vinduopolet</div>
+        <div class="app-sub">Finn vinen din før du går inn</div>
+      </div>
+    </div>
+
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('no')">Norsk</button>
+      <button class="lang-btn" onclick="setLang('en')">English</button>
+    </div>
+
+    <!-- NORWEGIAN -->
+    <div id="lang-no" class="lang-section visible">
+
+      <h1>Personvernerklæring</h1>
+      <div class="updated">Sist oppdatert: 1. juni 2026</div>
+
+      <div class="lead">
+        Vinduopolet samler ikke inn, lagrer ikke og deler ikke personlige opplysninger om deg. Alt skjer på din iPhone.
+      </div>
+
+      <h2>Hva appen gjør</h2>
+      <p>Vinduopolet hjelper deg å finne vin på ditt lokale Vinmonopol. Du beskriver anledningen, og appen bruker kunstig intelligens på enheten til å foreslå vin fra det faktiske varesortimentet på ditt valgte Pol.</p>
+
+      <h2>Data som lagres på din enhet</h2>
+      <div class="section-card">
+        <p>Følgende informasjon lagres <strong>lokalt på din iPhone</strong> og forlater aldri enheten:</p>
+        <ul>
+          <li>Smakspreferanser du har oppgitt (for eksempel foretrukket kategori eller prisnivå)</li>
+          <li>Viner du har likt eller ikke likt</li>
+          <li>Ditt valgte Vinmonopol-utsalgssted</li>
+        </ul>
+        <p style="margin-bottom:0; color: var(--muted); font-size:14px;">Disse dataene slettes automatisk når du avinstallerer appen.</p>
+      </div>
+
+      <h2>Kunstig intelligens</h2>
+      <p>Appen benytter <strong>Apple Foundation Models</strong> — Apples innebygde språkmodell som kjører lokalt på enheten. Ingen av spørsmålene dine eller anbefalingene sendes til eksterne servere. AI-inferansen skjer utelukkende på din iPhone.</p>
+
+      <h2>Vinmonopolet API</h2>
+      <p>For å hente produktinformasjon kontakter appen Vinmonopolets offentlige API. Forespørslene inneholder kun søkeord og butikk-ID — ingen personlig informasjon sendes.</p>
+
+      <h2>Data vi ikke samler inn</h2>
+      <p>Vi samler ikke inn:</p>
+      <span class="chip">Navn eller e-post</span>
+      <span class="chip">Posisjonsdata</span>
+      <span class="chip">Enhets-ID</span>
+      <span class="chip">Analytikk</span>
+      <span class="chip">Annonsesporing</span>
+      <span class="chip">Krasjrapporter</span>
+      <span class="chip">Brukeradferd</span>
+
+      <h2>Barn</h2>
+      <p>Appen er ment for personer over 18 år i henhold til norsk alkohollovgivning. Vi samler ikke inn personopplysninger fra mindreårige.</p>
+
+      <h2>Dine rettigheter (GDPR)</h2>
+      <p>Siden vi ikke behandler personopplysninger om deg på våre servere, er de fleste GDPR-rettigheter oppfylt automatisk. Du kan når som helst slette alle lokale data ved å avinstallere appen.</p>
+
+      <h2>Endringer i denne erklæringen</h2>
+      <p>Dersom vi gjør vesentlige endringer i personvernpraksisen vår, vil vi oppdatere denne siden og endre datoen øverst. Vi anbefaler at du sjekker siden jevnlig.</p>
+
+      <h2>Kontakt</h2>
+      <div class="contact-card">
+        <p style="margin-bottom:6px;">Har du spørsmål om personvern i Vinduopolet?</p>
+        <p style="margin-bottom:0;"><a href="mailto:privacy@vinduopolet.app">privacy@vinduopolet.app</a></p>
+      </div>
+
+    </div>
+
+    <!-- ENGLISH -->
+    <div id="lang-en" class="lang-section">
+
+      <h1>Privacy Policy</h1>
+      <div class="updated">Last updated: June 1, 2026</div>
+
+      <div class="lead">
+        Vinduopolet does not collect, store, or share any personal information about you. Everything happens on your iPhone.
+      </div>
+
+      <h2>What the app does</h2>
+      <p>Vinduopolet helps you find wine at your local Vinmonopol store. You describe the occasion, and the app uses on-device artificial intelligence to suggest wines from the actual inventory at your selected store.</p>
+
+      <h2>Data stored on your device</h2>
+      <div class="section-card">
+        <p>The following information is stored <strong>locally on your iPhone</strong> and never leaves your device:</p>
+        <ul>
+          <li>Taste preferences you have provided (e.g. preferred category or price range)</li>
+          <li>Wines you have liked or disliked</li>
+          <li>Your selected Vinmonopol store</li>
+        </ul>
+        <p style="margin-bottom:0; color: var(--muted); font-size:14px;">This data is automatically deleted when you uninstall the app.</p>
+      </div>
+
+      <h2>Artificial intelligence</h2>
+      <p>The app uses <strong>Apple Foundation Models</strong> — Apple's built-in language model running locally on your device. None of your prompts or recommendations are sent to external servers. AI inference happens entirely on your iPhone.</p>
+
+      <h2>Vinmonopolet API</h2>
+      <p>To retrieve product information, the app contacts Vinmonopolet's public API. Requests contain only search terms and a store ID — no personal information is transmitted.</p>
+
+      <h2>Data we do not collect</h2>
+      <p>We do not collect:</p>
+      <span class="chip">Name or email</span>
+      <span class="chip">Location data</span>
+      <span class="chip">Device identifiers</span>
+      <span class="chip">Analytics</span>
+      <span class="chip">Ad tracking</span>
+      <span class="chip">Crash reports</span>
+      <span class="chip">Usage behaviour</span>
+
+      <h2>Age restriction</h2>
+      <p>This app is intended for users aged 18 and over in accordance with Norwegian alcohol legislation. We do not collect personal data from minors.</p>
+
+      <h2>Your rights (GDPR)</h2>
+      <p>Since we do not process personal data about you on our servers, most GDPR rights are fulfilled automatically. You can delete all local data at any time by uninstalling the app.</p>
+
+      <h2>Changes to this policy</h2>
+      <p>If we make material changes to our privacy practices, we will update this page and change the date at the top. We recommend checking this page periodically.</p>
+
+      <h2>Contact</h2>
+      <div class="contact-card">
+        <p style="margin-bottom:6px;">Questions about privacy in Vinduopolet?</p>
+        <p style="margin-bottom:0;"><a href="mailto:privacy@vinduopolet.app">privacy@vinduopolet.app</a></p>
+      </div>
+
+    </div>
+
+    <footer>
+      &copy; 2026 Vinduopolet &nbsp;·&nbsp; <a href="/">vinduopolet.app</a>
+    </footer>
+
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.querySelectorAll('.lang-section').forEach(el => el.classList.remove('visible'));
+      document.querySelectorAll('.lang-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById('lang-' + lang).classList.add('visible');
+      event.target.classList.add('active');
+    }
+  </script>
+</body>
+</html>
